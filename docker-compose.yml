@@ -1,0 +1,41 @@
+services:
+  bot:
+    build: .
+    # After publishing to GHCR you can replace `build: .` with:
+    # image: ghcr.io/YOUR_GH_USER/tg-guest-bot:latest
+    container_name: tg-guest-bot
+    restart: unless-stopped
+    env_file: .env
+    expose:
+      - "8080"
+    volumes:
+      # When LLM_BACKEND=claude-code, point CLAUDE_CONFIG_DIR at your ~/.claude
+      # so the SDK can use your existing `claude login`. For anthropic-api it's
+      # mounted but unused.
+      - ${CLAUDE_CONFIG_DIR:-./.claude-empty}:/home/app/.claude:ro
+    networks:
+      - web
+
+  caddy:
+    image: caddy:alpine
+    container_name: tg-guest-bot-caddy
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - web
+    depends_on:
+      - bot
+
+networks:
+  web:
+
+volumes:
+  caddy-data:
+  caddy-config:

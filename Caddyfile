@@ -1,0 +1,7 @@
+{
+	email {$ACME_EMAIL:admin@localhost}
+}
+
+{$PUBLIC_HOST} {
+	reverse_proxy bot:8080
+}
