@@ -1,8 +1,9 @@
 services:
   bot:
-    build: .
-    # After publishing to GHCR you can replace `build: .` with:
-    # image: ghcr.io/YOUR_GH_USER/tg-guest-bot:latest
+    image: ghcr.io/scrm77/tg-guest-bot:latest
+    # If you'd rather build locally, comment out the `image:` line above and
+    # uncomment the next line:
+    # build: .
     container_name: tg-guest-bot
     restart: unless-stopped
     env_file: .env

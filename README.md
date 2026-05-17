@@ -55,7 +55,7 @@ bot.example.com   A   <your server's public IP>
 ### 4. Clone and configure
 
 ```sh
-git clone https://github.com/YOUR_GH_USER/tg-guest-bot.git
+git clone https://github.com/scrm77/tg-guest-bot.git
 cd tg-guest-bot
 ./setup.sh
 ```
